@@ -1,0 +1,21 @@
+services:
+  desk:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./mandate.json:/app/mandate.json:ro
+      - desk-state:/app/state
+      - desk-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/healthz')"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    stop_grace_period: 45s
+volumes:
+  desk-state:
+  desk-data:

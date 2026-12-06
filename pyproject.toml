@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "survivor-money"
+version = "0.1.0"
+description = "Evidence-first research desk with walk-forward gates and paper execution"
+requires-python = ">=3.11"
+dependencies = []
+[project.scripts]
+desk = "desk.cli:main"
+[tool.setuptools.packages.find]
+include = ["desk*"]

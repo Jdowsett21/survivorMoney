@@ -1,0 +1,31 @@
+{
+  "capital": 10000,
+  "markets": ["US stocks and ETFs"],
+  "watchlist": ["SPY", "QQQ", "AAPL", "MSFT", "NVDA"],
+  "max_ideas": 10,
+  "broker": "local",
+  "paper_enabled": false,
+  "timezone": "America/New_York",
+  "risk": {
+    "per_trade": 0.01,
+    "daily_stop": 0.03,
+    "max_drawdown": 0.10,
+    "target_vol": 0.10,
+    "max_weight": 0.20,
+    "max_positions": 5,
+    "max_quote_age_seconds": 120,
+    "max_slippage": 0.005
+  },
+  "gates": {
+    "oos_sharpe": 1.0,
+    "deflated_sharpe": 0.95,
+    "t_stat": 3.0,
+    "max_drawdown": 0.20,
+    "min_trades": 100,
+    "min_years": 5,
+    "required_years": [2020, 2022]
+  },
+  "costs": {"fee_bps": 5, "slippage_bps": 5},
+  "walk_forward": {"window_bars": 756, "train_fraction": 0.70},
+  "min_paper_days": 30
+}

@@ -1,0 +1,21 @@
+[Unit]
+Description=Fund Floor paper research desk
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=desk
+WorkingDirectory=/opt/survivorMoney
+EnvironmentFile=/etc/survivorMoney.env
+ExecStart=/usr/bin/python3 -m desk.cli run --host 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=45
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/survivorMoney/state /opt/survivorMoney/data
+UMask=0077
+[Install]
+WantedBy=multi-user.target
